@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Learning System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix-canvas" class="matrix-layer"></canvas>
+    
+    <!-- Dark Overlay for Readability -->
+    <div class="dark-overlay"></div>
+    
+    <!-- Vignette Effect -->
+    <div class="vignette"></div>
+    
+    <!-- Neural Lines Background -->
+    <div class="neural-lines"></div>
+    
+    <!-- Particle Canvas Layer -->
+    <canvas id="particles-canvas" class="particles-layer"></canvas>
+    
+    <!-- Tech Grid Overlay -->
+    <div class="tech-grid"></div>
+
+    <!-- AUTH SCREEN -->
+    <section id="auth-screen" class="screen active">
+        <div class="cinematic-bg"></div>
+        <div class="overlay"></div>
+        <div class="scan-lines"></div>
+        <div class="auth-container">
+            <div class="auth-toggle">
+                <button id="login-toggle" class="active">LOGIN</button>
+                <button id="signup-toggle">SIGNUP</button>
+            </div>
+            
+            <div id="login-form" class="auth-form glass-panel">
+                <h2 class="glitch-text" data-text="ACCESS TERMINAL">ACCESS TERMINAL</h2>
+                <label class="system-prompt">Enter identity...</label>
+                <input type="email" id="login-email" class="input-field" placeholder="operator@gmail.com" autocomplete="off">
+                <label class="system-prompt">Provide access key...</label>
+                <input type="password" id="login-password" class="input-field" placeholder="••••••••">
+                <button class="cta-primary" id="login-btn">ENTER SYSTEM</button>
+            </div>
+            
+            <div id="signup-form" class="auth-form glass-panel" style="display:none">
+                <h2 class="glitch-text" data-text="REGISTER IDENTITY">REGISTER IDENTITY</h2>
+                <label class="system-prompt">Define operator name...</label>
+                <input type="text" id="signup-name" class="input-field" placeholder="Your designation" autocomplete="off">
+                <label class="system-prompt">Enter neural link (Gmail)...</label>
+                <input type="email" id="signup-email" class="input-field" placeholder="operator@gmail.com" autocomplete="off">
+                <label class="system-prompt">Set access key...</label>
+                <input type="password" id="signup-password" class="input-field" placeholder="Min 6 characters">
+                <button class="cta-primary" id="signup-btn">INITIALIZE ACCOUNT</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 1: SYSTEM ENTRY -->
+    <section id="entry-screen" class="screen">
+        <div class="cinematic-bg"></div>
+        <div class="overlay"></div>
+        <div class="scan-lines"></div>
+        <div class="entry-content">
+            <div id="terminal-text"></div>
+            <button id="enter-btn" class="cta-primary" style="display:none">[ ENTER SYSTEM ]</button>
+        </div>
+        <div class="rotating-shape"></div>
+    </section>
+
+    <!-- PHASE 2: ONBOARDING -->
+    <section id="onboarding-screen" class="screen">
+        <div class="cinematic-bg"></div>
+        <div class="overlay"></div>
+        <div class="scan-lines"></div>
+        <div class="onboarding-container">
+            <div id="step-indicator"></div>
+            <div id="step-content"></div>
+            <div id="step-navigation"></div>
+        </div>
+    </section>
+
+    <!-- PHASE 3: DASHBOARD -->
+    <section id="dashboard-screen" class="screen">
+        <div class="cinematic-bg"></div>
+        <div class="overlay"></div>
+        <div class="dashboard-container">
+            <header class="glass-panel dashboard-header">
+                <div class="header-top">
+                    <h1>Welcome back, <span id="user-name" class="accent-cyan"></span></h1>
+                    <div class="user-level level-badge">
+                        <span class="level-pulse"></span>
+                        Level <span id="user-level">1</span>
+                    </div>
+                </div>
+                <div class="xp-bar-container">
+                    <div class="xp-bar xp-bar-glow">
+                        <div id="xp-fill" class="xp-fill"></div>
+                    </div>
+                    <span id="xp-text" class="xp-text">0 / 100 XP</span>
+                </div>
+            </header>
+            
+            <main class="dashboard-grid">
+                <div class="glass-panel current-subject-panel">
+                    <h2>Current Domain</h2>
+                    <p id="current-subject" class="subject-display"></p>
+                    <button id="continue-btn" class="cta-primary">Continue Learning</button>
+                </div>
+                
+                <div class="mode-selection">
+                    <h2 class="section-title">Select Training Mode</h2>
+                    <div class="mode-cards">
+                        <div class="mode-card glass-panel" data-mode="dungeon">
+                            <div class="mode-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/>
+                                    <path d="M13 19l6-6"/>
+                                    <path d="M16 16l4 4"/>
+                                    <path d="M19 21l2-2"/>
+                                </svg>
+                            </div>
+                            <h3>Story Mode</h3>
+                            <p>Immersive simulation challenges</p>
+                        </div>
+                        <div class="mode-card glass-panel" data-mode="battle">
+                            <div class="mode-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                </svg>
+                            </div>
+                            <h3>Battle Mode</h3>
+                            <p>Compete against AI opponents</p>
+                        </div>
+                        <div class="mode-card glass-panel" data-mode="practice">
+                            <div class="mode-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                                </svg>
+                            </div>
+                            <h3>Practice Mode</h3>
+                            <p>Focused skill development</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- Rotating Shape for Dashboard -->
+            <div class="dashboard-rotating-shape"></div>
+        </div>
+    </section>
+
+    <!-- PHASE 4: DUNGEON MODE -->
+    <section id="dungeon-screen" class="screen learning-mode">
+        <div class="cinematic-bg"></div>
+        <div class="overlay"></div>
+        <div class="scan-lines"></div>
+        <div class="dungeon-container">
+            <main class="challenge-panel glass-panel">
+                <div id="story-text"></div>
+                <div id="choices" class="choices-container"></div>
+            </main>
+            
+            <div class="dungeon-footer">
+                <div class="progress-indicator">
+                    <span id="dungeon-progress">Challenge 1 of 5</span>
+                    <div class="mini-xp-bar">
+                        <div id="dungeon-xp-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 4: BATTLE MODE -->
+    <section id="battle-screen" class="screen learning-mode">
+        <div class="cinematic-bg"></div>
+        <div class="overlay"></div>
+        <div class="scan-lines"></div>
+        <div class="battle-container">
+            <div class="searching-overlay" id="searching">
+                <p class="searching-text">Searching for opponent...</p>
+                <div class="loading-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+            
+            <div class="battle-arena" id="arena" style="display:none">
+                <div class="battle-header">
+                    <div class="player-panel glass-panel">
+                        <h3>You</h3>
+                        <div class="score-display" id="player-score">0</div>
+                    </div>
+                    
+                    <div class="vs-divider">VS</div>
+                    
+                    <div class="opponent-panel glass-panel">
+                        <h3 id="opponent-name">AI Opponent</h3>
+                        <div class="score-display" id="opponent-score">0</div>
+                    </div>
+                </div>
+                
+                <div class="question-timer" id="timer">15</div>
+                
+                <div id="battle-question" class="glass-panel battle-question"></div>
+                <div id="battle-choices" class="choices-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHASE 4: PRACTICE MODE -->
+    <section id="practice-screen" class="screen learning-mode">
+        <div class="cinematic-bg"></div>
+        <div class="overlay"></div>
+        <div class="scan-lines"></div>
+        <div class="practice-container">
+            <div class="practice-header glass-panel">
+                <h2>Practice Session</h2>
+                <div class="progress-indicator">
+                    <span id="practice-progress">Question 1 of 10</span>
+                </div>
+            </div>
+            
+            <div id="practice-question" class="glass-panel practice-question"></div>
+            <div id="practice-choices" class="choices-container"></div>
+            
+            <div id="practice-feedback" class="feedback-panel" style="display:none"></div>
+        </div>
+    </section>
+
+    <!-- CUSTOM MODAL -->
+    <div id="custom-modal" class="modal-overlay" style="display:none">
+        <div class="modal-content glass-panel">
+            <h3 id="modal-title"></h3>
+            <p id="modal-message"></p>
+            <button id="modal-btn" class="cta-primary">Continue</button>
+        </div>
+    </div>
+
+    <script src="js/state.js"></script>
+    <script src="js/question-generator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
